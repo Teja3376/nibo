@@ -1,0 +1,14 @@
+appId: host.exp.exponent
+---
+- openLink: exp://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: "dock-pill"
+    timeout: 90000
+# Positions are percentages of the screen: the room is a 3D canvas with no view ids.
+- tapOn:
+    point: "95%,39%"
+- assertVisible: "Floor lamp .*"
+- tapOn:
+    point: "19%,44%"
+- assertVisible: "Bedtime for Nibo"

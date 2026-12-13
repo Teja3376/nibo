@@ -1,0 +1,19 @@
+appId: host.exp.exponent
+---
+- openLink: exp://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: "dock-pill"
+    timeout: 90000
+- tapOn:
+    id: "dock-pill"
+- inputText: "remind me to call my friend at 7"
+- tapOn:
+    id: "dock-send"
+- assertVisible: ".*Should I remind you.*"
+- tapOn:
+    id: "dock-pill"
+- inputText: "yes"
+- tapOn:
+    id: "dock-send"
+- assertVisible: ".*Done!.*"

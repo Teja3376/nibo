@@ -1,0 +1,2 @@
+# auth
+`POST /auth/device` creates an anonymous user and returns its token once (rate-limited). `AuthGuard` and `@UserId()` protect other modules. Google sign-in (first onboarding step; the button shows when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set): `GET /auth/providers`, `POST /auth/google/start`, `GET /auth/google/callback`, `POST /auth/google/finish`. It links the install to the account and keeps its data. One token per account. Needs migration `google_sign_in` (`npx prisma migrate deploy`) BEFORE the server is rebuilt.

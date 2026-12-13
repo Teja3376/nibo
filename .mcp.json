@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "maestro": {
+      "type": "stdio",
+      "command": "/Users/apple/.maestro/bin/maestro",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "MAESTRO_CLI_NO_ANALYTICS": "true"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+appId: host.exp.exponent
+---
+- openLink: exp://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: "dock-pill"
+    timeout: 90000
+- assertNotVisible: ".*What should I call you.*"
+- tapOn:
+    id: "menu"
+- tapOn:
+    id: "menu-settings"
+- assertVisible: "Coming later"
+- back
+- assertVisible:
+    id: "dock-pill"

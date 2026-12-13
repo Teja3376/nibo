@@ -1,0 +1,24 @@
+appId: host.exp.exponent
+---
+# Fresh install: clear Expo Go data first so Nibo has never met you.
+- clearState
+- openLink: exp://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: "onboarding"
+    timeout: 90000
+- tapOn:
+    id: "chip-Skip"   # Google sign-in
+- tapOn:
+    id: "onboarding-name"
+- inputText: "Charan"
+- tapOn:
+    id: "onboarding-next"
+- tapOn:
+    id: "chip-Skip"   # age
+- tapOn:
+    id: "onboarding-next"   # languages
+- tapOn:
+    id: "onboarding-next"   # permissions
+- assertVisible: ".*Lovely to meet you, Charan.*"
+- takeScreenshot: first-launch

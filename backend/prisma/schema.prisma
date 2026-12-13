@@ -1,0 +1,74 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(uuid()) @db.Uuid
+  // sha-256 of the device token; the token itself is never stored
+  tokenHash String     @unique
+  googleSub String?    @unique
+  email     String?
+  createdAt DateTime   @default(now())
+  turns     Turn[]
+  reminders Reminder[]
+  gameRuns  GameRun[]
+  memories  Memory[]
+}
+
+model Turn {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  me        String
+  nibo      String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Reminder {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  what      String
+  // the words Nibo confirmed ("Today, 7 PM"); a real timestamp comes with notifications
+  when      String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// scores are what the phone reports; fine for a private record, not for a leaderboard
+model GameRun {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      String
+  score     Int
+  seconds   Int
+  stars     Int
+  createdAt DateTime @default(now())
+
+  @@index([userId, game])
+}
+
+// only what the person asked Nibo to remember
+model Memory {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group     String
+  text      String
+  source    String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

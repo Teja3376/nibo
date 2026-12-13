@@ -1,0 +1,21 @@
+{
+  "name": "living",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node src/brain.test.js",
+    "build": "mkdir -p dist && esbuild src/app.js --bundle --minify --format=iife --outfile=dist/app.js && cp src/index.html src/styles.css dist/ && node tools/pack.js",
+    "start": "npm run build && python3 -m http.server 8766 --directory dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@theatre/core": "^0.7.2",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
